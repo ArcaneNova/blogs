@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# Directly serve existing asset files
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(css|js|images|fonts|storage|plugins|build)/(.*)$ - [L]
+
+# If asset doesn't exist in root, try public folder
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(css|js|images|fonts|storage|plugins|build)/(.*)$ public/$1/$2 [L]
+
+# Laravel application routes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
